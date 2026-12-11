@@ -21,6 +21,15 @@
     --eval: #a3c94f;
     --obs: #e0a23d;
     --guard: #e86a5c;
+
+    --cc-security: #e86a5c;
+    --cc-observability: #e0a23d;
+    --cc-evaluation: #a3c94f;
+    --cc-finops: #49c0a0;
+    --cc-audit: #4fb3d9;
+    --cc-governance: #7a8cff;
+    --cc-privacy: #b38ce8;
+    --cc-outcomes: #d9497a;
   }
   *{ box-sizing: border-box; }
   html,body{ margin:0; padding:0; background: var(--bg); color: var(--text); font-family: 'Space Grotesk', sans-serif; }
@@ -69,6 +78,21 @@
   .back-link{ display:inline-block; margin-bottom: 22px; color: var(--muted); font-family:'JetBrains Mono', monospace; font-size: 12.5px; text-decoration:none; border-bottom: 1px solid transparent; }
   .back-link:hover{ color: var(--text); border-bottom-color: var(--line); }
 
+  /* Cross-cutting concerns heatmap */
+  .cc-wrap{ overflow-x:auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 16px; }
+  .cc-table{ border-collapse: collapse; width:100%; min-width: 920px; }
+  .cc-table th, .cc-table td{ padding: 7px 6px; text-align:center; font-family:'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .cc-table th{ font-weight:500; color: var(--text); vertical-align: bottom; white-space: nowrap; }
+  .cc-table th.colhead{ writing-mode: vertical-rl; transform: rotate(180deg); height: 92px; padding-bottom: 8px; font-size: 10px; }
+  .cc-table td.rowhead{ text-align:left; white-space:nowrap; font-family:'Space Grotesk', sans-serif; font-weight:600; color: var(--text); font-size:12.5px; padding-right: 14px; }
+  .cc-table td.rowhead .sw{ display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:7px; vertical-align:middle; }
+  .cc-dot{ display:inline-block; width:9px; height:9px; border-radius:50%; }
+  .cc-dot.primary{ background: currentColor; box-shadow: 0 0 5px currentColor; }
+  .cc-dot.secondary{ background: transparent; border: 1.5px solid currentColor; opacity:.75; }
+  .cc-dot.none{ background: var(--line); width:4px; height:4px; opacity:.6; }
+  .cc-legend{ display:flex; gap:20px; flex-wrap:wrap; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-family:'JetBrains Mono', monospace; font-size:11px; color: var(--muted); align-items:center; }
+  .cc-legend .cc-dot{ margin-right:6px; }
+
   .node-box{ fill: var(--bg-soft); stroke-width: 1.4; rx:7; }
   .node-title{ fill: var(--text); font-family:'Space Grotesk', sans-serif; font-weight:600; }
   .node-sub{ fill: var(--muted); font-family:'JetBrains Mono', monospace; }
@@ -86,9 +110,9 @@
   <a class="back-link" href="./">&larr; RAG in Production</a>
 
   <div class="masthead">
-    <div class="kicker">FULL SERIES — PHASE 1 + PHASE 2 + PHASE 3 · TWELVE LAYERS, ONE FLOW</div>
+    <div class="kicker">FULL SERIES — PHASE 1 + PHASE 2 + PHASE 3 + PHASE 4 · TWELVE LAYERS, EIGHT CROSS-CUTTING CONCERNS, ONE FLOW</div>
     <h1>RAG in Production<br>End-to-End Architecture</h1>
-    <p>One continuous path from source document to approved response — the offline knowledge flow, the online request flow, the guardrails distributed across both, and the evaluation/observability loop that watches the whole thing.</p>
+    <p>One continuous path from source document to approved response — the offline knowledge flow, the online request flow, the guardrails distributed across both, the evaluation/observability loop that watches the whole thing, and the eight enterprise concerns (Phase 4) that cut across every layer below rather than living in one box.</p>
   </div>
 
   <div class="triangle-row">
@@ -135,7 +159,39 @@
     <div class="band"><svg id="svg-loop" viewBox="0 0 1140 220"></svg></div>
   </div>
 
-  <div class="note-block"><b>End-to-end invariant:</b> the evidence must be authorized and relevant, the answer sufficiently grounded/correct for the use case, execution must stay inside reliability and cost budgets, and the final disclosure must satisfy policy — all four, on every request, not just the ones a demo happens to exercise.</div>
+  <div class="connector"><svg width="24" height="34" viewBox="0 0 24 34"><path d="M12 2 L12 28" stroke="#3a4d51" stroke-width="2"/><path d="M5 22 L12 30 L19 22" fill="none" stroke="#3a4d51" stroke-width="2"/></svg></div>
+
+  <!-- CROSS-CUTTING CONCERNS (PHASE 4) -->
+  <div class="layer">
+    <div class="layer-head">
+      <div class="layer-num" style="background:#7a8cff">P4</div>
+      <h2>Cross-Cutting Concerns</h2>
+      <span class="tag">applied at every layer above — not a 13th box, a lens across all of them</span>
+    </div>
+    <div class="cc-wrap">
+      <table class="cc-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th class="colhead">1–5 Knowledge</th>
+            <th class="colhead">Ingestion Guard</th>
+            <th class="colhead">6 Query</th>
+            <th class="colhead">7 Retrieval</th>
+            <th class="colhead">Context Guard</th>
+            <th class="colhead">8 Assembly</th>
+            <th class="colhead">9 Generation</th>
+            <th class="colhead">Output Guard</th>
+            <th class="colhead">10 Orch / Cache</th>
+            <th class="colhead">11 Eval / Obs Loop</th>
+          </tr>
+        </thead>
+        <tbody id="cc-body"></tbody>
+      </table>
+      <div class="cc-legend" id="cc-legend"></div>
+    </div>
+  </div>
+
+  <div class="note-block"><b>End-to-end invariant:</b> the evidence must be authorized and relevant, the answer sufficiently grounded/correct for the use case, execution must stay inside reliability and cost budgets, and the final disclosure must satisfy policy — all four, on every request, not just the ones a demo happens to exercise. <b>And</b> every one of those four is itself backed by a named owner, a cost you can attribute, and a trace you can reconstruct months later — the Phase 4 concerns above aren't separate from the invariant, they're what make it checkable.</div>
 
   <div class="legend">
     <div class="legend-item"><span class="sw" style="background:var(--k)"></span> Phase 1 · Knowledge flow</div>
@@ -143,6 +199,7 @@
     <div class="legend-item"><span class="sw" style="background:var(--orch)"></span> Phase 3 · Orchestration/Cache</div>
     <div class="legend-item"><span class="sw" style="background:var(--eval)"></span> Evaluation / Observability</div>
     <div class="legend-item"><span class="sw" style="background:var(--guard)"></span> Guardrails (distributed)</div>
+    <div class="legend-item"><span class="sw" style="background:#7a8cff"></span> Phase 4 · Cross-cutting concerns</div>
     <div class="legend-item">⋯ dashed = feedback / conditional path</div>
   </div>
 
@@ -282,6 +339,54 @@ function drawEdge(svg, from, to, opts){
   drawNode(svg, loopBack, obs);
   drawEdge(svg, {x:regression.x+regression.w/2, y:regression.y+regression.h}, {x:loopBack.x+loopBack.w, y:loopBack.y+loopBack.h/2}, {color:obs, dashed:true, noFlow:true, curve:0.5});
   drawEdge(svg, {x:loopBack.x, y:loopBack.y+loopBack.h/2}, {x:retrievalEval.x, y:retrievalEval.y+retrievalEval.h}, {color:obs, dashed:true, noFlow:true, curve:0.5});
+})();
+
+/* ---------------- CROSS-CUTTING CONCERNS HEATMAP (PHASE 4) ---------------- */
+(function(){
+  const COLS = 10; // 1-5, Ingestion Guard, Query, Retrieval, Context Guard, Assembly, Generation, Output Guard, Orch/Cache, Eval/Obs loop
+  // p = primary touchpoint, s = secondary touchpoint, "" = not a primary surface for this concern
+  const rows = [
+    { name:"Security",          color:"var(--cc-security)",      cells:["s","p","","p","p","","p","p","p","s"] },
+    { name:"Observability",     color:"var(--cc-observability)", cells:["s","","p","p","","p","p","s","p","p"] },
+    { name:"Evaluation",        color:"var(--cc-evaluation)",    cells:["s","","","p","","","p","s","","p"] },
+    { name:"FinOps",            color:"var(--cc-finops)",        cells:["s","","","s","","p","p","","p","s"] },
+    { name:"Audit",             color:"var(--cc-audit)",         cells:["s","p","","p","","","p","p","p","s"] },
+    { name:"Governance",        color:"var(--cc-governance)",    cells:["s","p","","","","","s","p","s","p"] },
+    { name:"Data Privacy",      color:"var(--cc-privacy)",       cells:["p","p","s","","","","p","p","s",""] },
+    { name:"Business Outcomes", color:"var(--cc-outcomes)",      cells:["","","","s","","","p","s","s","p"] },
+  ];
+
+  const tbody = document.getElementById("cc-body");
+  rows.forEach(row=>{
+    const tr = el("tr", {});
+    const rh = el("td", {class:"rowhead"});
+    const sw = el("span", {class:"sw", style:`background:${row.color}`});
+    rh.appendChild(sw);
+    rh.appendChild(document.createTextNode(row.name));
+    tr.appendChild(rh);
+    row.cells.forEach(c=>{
+      const td = el("td", {});
+      const cls = c === "p" ? "cc-dot primary" : c === "s" ? "cc-dot secondary" : "cc-dot none";
+      const dot = el("span", {class: cls, style: c ? `color:${row.color}` : ""});
+      td.appendChild(dot);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+
+  const legend = document.getElementById("cc-legend");
+  const legendItems = [
+    {cls:"cc-dot primary", style:"color:var(--muted)", label:"● primary touchpoint"},
+    {cls:"cc-dot secondary", style:"color:var(--muted)", label:"○ secondary touchpoint"},
+    {cls:"cc-dot none", style:"", label:"· not a primary surface here"},
+  ];
+  legendItems.forEach(it=>{
+    const span = el("span", {});
+    const dot = el("span", {class: it.cls, style: it.style});
+    span.appendChild(dot);
+    span.appendChild(document.createTextNode(" " + it.label));
+    legend.appendChild(span);
+  });
 })();
 </script>
 </body>
