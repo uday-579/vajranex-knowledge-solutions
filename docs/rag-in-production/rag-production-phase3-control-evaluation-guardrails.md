@@ -425,6 +425,7 @@ The final diagram combines all twelve layers and shows the offline knowledge pat
 <nav class="pager">
   <a href="./rag-production-phase2-query-retrieval-generation.html">← Phase 2: Query, Retrieval &amp; Generation</a>
   <a href="../">↑ RAG in Production</a>
+  <a href="./rag-production-phase4-cross-cutting-concerns.html">Phase 4: Cross-Cutting Concerns →</a>
 </nav>
 
 ## Comments
